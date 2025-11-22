@@ -1,0 +1,23 @@
+# 应用配置文件示例
+# 复制此文件为 config.yaml 并填写实际配置
+
+# 服务器配置
+server:
+  port: ":8080"  # 服务器监听端口
+
+# JWT配置
+jwt:
+  secret: "your-secret-key-change-in-production"  # JWT签名密钥，生产环境请使用强随机字符串
+
+# 阿里云SLS日志服务配置
+sls:
+  enabled: false  # 是否启用SLS日志记录
+  endpoint: ""  # SLS服务端点，如: cn-hangzhou.log.aliyuncs.com
+  access_key_id: ""  # 阿里云AccessKey ID
+  access_key_secret: ""  # 阿里云AccessKey Secret
+  project_name: ""  # SLS项目名称
+  logstore_name: "gin-access-log"  # Logstore名称（可选，默认: gin-access-log）
+  topic: ""  # 日志主题（可选）
+  source: "gin-server"  # 日志来源（可选，默认: gin-server）
+
+
