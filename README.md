@@ -93,7 +93,7 @@ sls:
 ### 3. 运行项目
 
 ```bash
-# 使用默认配置文件
+# 使用默认配置文件（默认路径为当前目录下的 config.yaml）
 go run main.go
 
 # 或指定配置文件路径
@@ -102,6 +102,14 @@ go run main.go -config config.yaml
 # 或从HTTP URL加载配置
 go run main.go -config http://example.com/config.yaml
 ```
+
+**默认配置说明：**
+- 默认配置文件路径：当前目录下的 `config.yaml`（在 `main.go` 中定义）
+- 如果 `config.yaml` 不存在，程序会报错并提示参考 `config.yaml.example` 创建配置文件
+- 配置文件中未设置的项会使用代码中的默认值（在 `config/config.go` 的 `setDefaults` 函数中定义）：
+  - 服务器端口：`:8080`
+  - SLS Logstore名称：`gin-access-log`
+  - SLS Source：`gin-server`
 
 服务器将在 `http://localhost:8080` 启动
 
